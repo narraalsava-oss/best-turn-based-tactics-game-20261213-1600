@@ -1,0 +1,48 @@
+/* styles.css — page frame for the 1280x800 game canvas. The game itself is
+   drawn on canvas; this only centres it, scales it to the window while
+   keeping its aspect ratio, and sets the drowned-coast page backdrop. */
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #101a24;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(1100px 520px at 50% -8%, #24404f 0%, rgba(36, 64, 79, 0) 62%),
+    linear-gradient(180deg, #16222e 0%, #101a24 100%);
+}
+
+#stage {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 10px;
+}
+
+#game {
+  width: min(100%, calc((100vh - 20px) * 1.6));
+  aspect-ratio: 1280 / 800;
+  height: auto;
+  display: block;
+  border-radius: 14px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(190, 210, 230, 0.18);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Read aloud, never shown: the status line screen readers announce. */
+#status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
